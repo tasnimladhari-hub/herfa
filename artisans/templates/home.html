@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="text-center py-5">
+  <h1 class="display-4 fw-bold">🧵 Welcome to HERFA</h1>
+  <p class="lead text-muted">Celebrating Women Artisans of Tunisia</p>
+  <a href="{% url 'artisan_list' %}" class="btn btn-primary btn-lg me-2">View Artisans</a>
+</div>
+
+<h4 class="mb-3">Recent Artisans</h4>
+<div class="row row-cols-1 row-cols-md-3 g-4 mb-5">
+  {% for artisan in artisans %}
+  <div class="col">
+    <div class="card h-100 shadow-sm">
+      {% if artisan.photo %}
+        <img src="{{ artisan.photo.url }}" class="card-img-top" style="height:200px;object-fit:cover;">
+      {% endif %}
+      <div class="card-body">
+        <h5 class="card-title">{{ artisan.name }}</h5>
+        <p class="text-muted">{{ artisan.specialty }} — {{ artisan.city }}</p>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+    <p class="text-muted">No artisans yet.</p>
+  {% endfor %}
+</div>
+
+{% endblock %}
